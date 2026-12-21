@@ -199,9 +199,12 @@ public class CauseSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		context.fill(0, 0, this.width, this.height, UITheme.Colors.PANEL_BG);
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 
 		UIDraw.centeredText(context, this.getTitle().getString(), this.width / 2, titleY, UITheme.Colors.TEXT_HIGHLIGHT);
 
@@ -211,14 +214,14 @@ public class CauseSettingsScreen extends Screen {
 		}
 		for (int i = 0; i < scrollWidgets.size(); i++) {
 			AbstractWidget widget = scrollWidgets.get(i);
-			widget.extractRenderState(context, mouseX, mouseY, delta);
+			widget.extractRenderState(context);
 			UIDraw.text(context, rowLabels.get(i), contentX, UIDraw.flatContentY(widget.getY(), widget.getHeight()), UITheme.Colors.TEXT_PRIMARY);
 		}
 		if (clip) {
 			context.disableScissor();
 		}
 		if (scrollBar != null) {
-			scrollBar.extractRenderState(context, mouseX, mouseY, delta);
+			scrollBar.extractRenderState(context);
 		}
 	}
 

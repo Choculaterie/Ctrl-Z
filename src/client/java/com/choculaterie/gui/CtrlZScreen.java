@@ -358,9 +358,12 @@ public class CtrlZScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		float delta = context.partialTicks();
 		context.fill(0, 0, this.width, this.height, UITheme.Colors.PANEL_BG);
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 
 		UIDraw.centeredText(context, TITLE, this.width / 2, titleY, UITheme.Colors.TEXT_HIGHLIGHT);
 
@@ -369,7 +372,7 @@ public class CtrlZScreen extends Screen {
 			context.enableScissor(0, VIEWPORT_TOP, this.width, viewportBottom);
 		}
 		for (AbstractWidget widget : scrollWidgets) {
-			widget.extractRenderState(context, mouseX, mouseY, delta);
+			widget.extractRenderState(context);
 		}
 		label(context, "Undo key", undoButton);
 		label(context, "Redo key", redoButton);
@@ -383,7 +386,7 @@ public class CtrlZScreen extends Screen {
 			context.disableScissor();
 		}
 		if (scrollBar != null) {
-			scrollBar.extractRenderState(context, mouseX, mouseY, delta);
+			scrollBar.extractRenderState(context);
 		}
 	}
 
