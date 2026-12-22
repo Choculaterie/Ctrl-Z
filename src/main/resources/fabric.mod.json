@@ -11,7 +11,7 @@
 		"soller"
 	],
 	"contact": {
-		"homepage": "https://choculaterie.com/",
+		"homepage": "https://choculaterie.com/mods/Ctrl%2BZ",
 		"sources": "https://github.com/Choculaterie/ctrl-z",
 		"issues": "https://github.com/Choculaterie/ctrl-z/issues"
 	},
@@ -19,6 +19,7 @@
 	"icon": "assets/ctrl-z/icon.png",
 	"environment": "*",
 	"entrypoints": {
+		"modmenu": ["com.choculaterie.ctrlz.ModMenuEntry"],
 		"main": [
 			"com.choculaterie.CtrlZ"
 		],

@@ -74,8 +74,15 @@ public class CtrlZScreen extends Screen {
 	private int contentX;
 	private int titleY;
 
+	private final Screen parent;
+
 	public CtrlZScreen() {
+		this(null);
+	}
+
+	public CtrlZScreen(Screen parent) {
 		super(Component.literal(TITLE));
+		this.parent = parent;
 	}
 
 	@Override
@@ -403,7 +410,7 @@ public class CtrlZScreen extends Screen {
 	public void onClose() {
 		CustomTextField.restoreMinecraftCharCallback();
 		if (this.minecraft != null) {
-			this.minecraft.gui.setScreen(null);
+			this.minecraft.gui.setScreen(parent);
 		}
 	}
 }
